@@ -814,6 +814,13 @@ object Recording {
         if (on) syncScope.launch { backUpCalls(context) }
     }
 
+    /** Calls are transcribed by themselves, or not at all: off sends the ones waiting for their text now, as they are. */
+    fun setTranscribeCalls(context: android.content.Context, on: Boolean) {
+        backup.setTranscribeCalls(on)
+        if (on) { if (backup.callMoments && backup.callsWaitingForText().isNotEmpty()) CallsTranscribeJob.schedule(context) }
+        else syncScope.launch { backUpCalls(context) }
+    }
+
     /** A call goes up only once transcribed, or as soon as it is found. */
     fun setTranscribeCallsFirst(context: android.content.Context, on: Boolean) {
         backup.setTranscribeCallsFirst(on)

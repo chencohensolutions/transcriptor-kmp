@@ -112,6 +112,8 @@ data class ServerState(
     val callsBytesLeft: Long = 0,
     /** The phone's calls are moments in the list (Show calls in the log), transcribed on the phone. */
     val callMoments: Boolean = false,
+    /** The calls' moments are transcribed on the phone by themselves (Transcribe calls); off: they stay untranscribed. */
+    val transcribeCalls: Boolean = true,
     /** A call goes up only once it is transcribed (Transcribe on the phone before uploading). */
     val transcribeCallsFirst: Boolean = true,
     /** Calls of the phone not transcribed yet: with [transcribeCallsFirst], they wait for that before they go up. */
@@ -185,6 +187,11 @@ private data class BackupFileV1(
     val showServer: Boolean = true,
     /** The phone's calls become moments here, transcribed on the phone (hen, Nov 17, 2026). */
     val callMoments: Boolean = false,
+    /**
+     * With [callMoments]: calls are transcribed on the phone by themselves. Off, they are moments with no text and go up
+     * as soon as they are found (hen, Dec 20, 2026: calls in the log, not transcribed).
+     */
+    val transcribeCalls: Boolean = true,
     /** With [callMoments]: a call is handed over only once it is transcribed (Upload without transcription skips it). */
     val transcribeCallsFirst: Boolean = true,
     /**
@@ -958,6 +965,7 @@ class ServerBackup(
             compressing = compressing,
             showServer = kept.showServer,
             callMoments = kept.callMoments,
+            transcribeCalls = kept.transcribeCalls,
             transcribeCallsFirst = kept.transcribeCallsFirst,
             callsToTranscribe = callsToTranscribe(),
             callsTotal = if (!kept.callMoments || callsAt == null) 0 else runCatching { store.index().count { it.callHere } }.getOrDefault(0),
@@ -1068,10 +1076,19 @@ class ServerBackup(
         refresh()
     }
 
+    /** Calls are transcribed by themselves, or left with no text (they then go up as they are). */
+    fun setTranscribeCalls(on: Boolean) {
+        save(kept.copy(transcribeCalls = on))
+        refresh()
+    }
+
     val callMoments: Boolean get() = kept.callMoments
 
-    /** The calls' moments not transcribed yet, newest first: what the transcribe pass takes next. */
-    fun callsWaitingForText(): List<String> = runCatching {
+    /**
+     * The calls' moments not transcribed yet, newest first: what the transcribe pass takes next. Empty with Transcribe
+     * calls off: nothing transcribes them by itself and nothing waits for their text.
+     */
+    fun callsWaitingForText(): List<String> = if (!kept.transcribeCalls) emptyList() else runCatching {
         store.index().filter { it.callHere && it.pendingTranscript }.sortedByDescending { it.startedAtMillis }.map { it.id }
     }.getOrDefault(emptyList())
 

@@ -931,6 +931,8 @@
     <!-- The phone's calls in the log (Nov 17, 2026). -->
     <string name="calls_in_log">Show calls in the log</string>
     <string name="calls_in_log_note">Each recorded call becomes a moment, transcribed on the phone. The recording stays in the calls folder and isn\'t copied.</string>
+    <string name="calls_transcribe">Transcribe calls</string>
+    <string name="calls_transcribe_note">On the charger, from 30% battery. Off: calls show in the log without text and upload as they are.</string>
     <string name="calls_transcribe_first">Transcribe on the phone before uploading</string>
     <string name="calls_transcribe_first_note">A call goes up to the server only once it\'s transcribed. Transcribing runs on the charger, from 30% battery.</string>
     <string name="calls_transcribing_now">Transcribing calls before uploading · %d left</string>

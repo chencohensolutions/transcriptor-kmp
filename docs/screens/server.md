@@ -71,7 +71,11 @@ without a server.
   id `call-<hash of its path>`, made once: one deleted from the list isn't made again): whom it was with and when
   from Samsung's file name, its length from the file, an arrow in or out in the list from the call log. Its audio is
   the phone's file (`Lecture.callFile`, read through the documents provider under `/calls`), never copied, moved,
-  freed or deleted. **Transcribe on the phone before uploading** (on by default): a call waits for its transcript
+  freed or deleted. **Transcribe calls** (on by default; hen, Dec 20, 2026): off, calls stay in the log with no text,
+  nothing transcribes them by itself, the switches and counts below about transcribing hide, and calls are handed to
+  shed as soon as they are found (`callsWaitingForText` is empty, so nothing is held). Turned on again, the calls left
+  without text are transcribed as below. **Transcribe on the phone before uploading** (on by default, shown with
+  Transcribe calls on): a call waits for its transcript
   before it is handed to shed (`heldCalls`); the transcribe pass takes calls newest first on the charger from 30%
   (`CallsTranscribeJob`, or the app opened on the charger; when Android won't let the job start the transcribe service
   from the background, the app not being Battery › Unrestricted, the job transcribes the calls itself until unplugged and

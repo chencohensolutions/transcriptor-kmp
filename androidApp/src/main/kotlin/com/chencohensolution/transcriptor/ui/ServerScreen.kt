@@ -113,6 +113,8 @@ class ServerActions(
     val stopCalls: () -> Unit = {},
     /** Shows the phone's calls as moments, transcribed on the phone (asks for the call log first). */
     val setCallMoments: (Boolean) -> Unit = {},
+    /** Calls are transcribed on the phone by themselves, or stay with no text. */
+    val setTranscribeCalls: (Boolean) -> Unit = {},
     /** A call goes up only once transcribed. */
     val setTranscribeCallsFirst: (Boolean) -> Unit = {},
     /** Sends the calls waiting for their transcript now, as they are. */
@@ -345,7 +347,9 @@ private fun CallsSection(state: ServerState, actions: ServerActions, transcribin
         }
         // The phone's calls in the log, transcribed on the phone before they go up (hen, Nov 17, 2026).
         ShowSwitch(R.string.calls_in_log, R.string.calls_in_log_note, state.callMoments, actions.setCallMoments)
-        if (state.callMoments) {
+        // Calls in the log with no text (hen, Dec 20, 2026): off hides what is about transcribing, and calls go up as they are.
+        if (state.callMoments) ShowSwitch(R.string.calls_transcribe, R.string.calls_transcribe_note, state.transcribeCalls, actions.setTranscribeCalls)
+        if (state.callMoments && state.transcribeCalls) {
             ShowSwitch(R.string.calls_transcribe_first, R.string.calls_transcribe_first_note, state.transcribeCallsFirst, actions.setTranscribeCallsFirst)
             // How far the calls are (hen, Nov 17, 2026): transcribed of all, how many left, and the one going now.
             if (state.transcribingCalls > 0) {
