@@ -942,6 +942,8 @@
     <!-- The phone's calls in the log (Nov 17, 2026). -->
     <string name="calls_in_log">הצגת שיחות ביומן</string>
     <string name="calls_in_log_note">כל שיחה מוקלטת נכנסת ליומן כרגע ומתומללת בטלפון. ההקלטה נשארת בתיקיית השיחות ולא מועתקת.</string>
+    <string name="calls_transcribe">תמלול שיחות</string>
+    <string name="calls_transcribe_note">בזמן טעינה, מ־30% סוללה. כבוי: השיחות מופיעות ביומן בלי טקסט ועולות לשרת כמו שהן.</string>
     <string name="calls_transcribe_first">תמלול בטלפון לפני ההעלאה</string>
     <string name="calls_transcribe_first_note">שיחה עולה לשרת רק אחרי שתומללה. התמלול רץ בזמן טעינה, מ־30% סוללה.</string>
     <string name="calls_transcribing_now">מתמלל שיחות לפני ההעלאה · נשארו %d</string>

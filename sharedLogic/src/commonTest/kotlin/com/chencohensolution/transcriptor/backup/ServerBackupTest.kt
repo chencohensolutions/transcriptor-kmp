@@ -25,6 +25,7 @@ import okio.Path.Companion.toPath
 import okio.fakefilesystem.FakeFileSystem
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
 import com.chencohensolution.shed.FileKind
@@ -184,6 +185,13 @@ class ServerBackupTest {
         assertTrue(store.hasAudio(moment), "its audio is the phone's file")
         assertEquals("call one", fs.read(store.audioPath(moment)) { readUtf8() })
         assertEquals(listOf(id, callMomentId("שיחה אבא_261116_090000.m4a")), backup.callsWaitingForText(), "newest first")
+        assertEquals(2, backup.state.value.callsToTranscribe)
+        // Transcribe calls off: nothing waits for text, nothing is taken to transcribe; on again, they wait as before.
+        backup.setTranscribeCalls(false)
+        assertEquals(emptyList(), backup.callsWaitingForText())
+        assertEquals(0, backup.state.value.callsToTranscribe)
+        assertFalse(backup.state.value.transcribeCalls)
+        backup.setTranscribeCalls(true)
         assertEquals(2, backup.state.value.callsToTranscribe)
 
         // Waiting for their words: nothing goes up, not even as a recording.

@@ -174,6 +174,7 @@ fun ServerSettings(onBack: () -> Unit) {
                 if (on && !PhoneCalls.canReadLog(context)) askCallLog.launch(android.Manifest.permission.READ_CALL_LOG)
                 else scope.launch(Dispatchers.IO) { Recording.setCallMoments(context, on) }
             },
+            setTranscribeCalls = { on -> scope.launch(Dispatchers.IO) { Recording.setTranscribeCalls(context, on) } },
             setTranscribeCallsFirst = { on -> scope.launch(Dispatchers.IO) { Recording.setTranscribeCallsFirst(context, on) } },
             uploadWithoutTranscription = { Recording.uploadWithoutTranscription(context) },
             onMeteredNetwork = { Recording.onMeteredNetwork(context) },
